@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tube-free amp shortlist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #16181d;
+      --ink-soft: #3a404c;
+      --mist: #e4e8ef;
+      --paper: #f3f5f8;
+      --panel: #fafbfc;
+      --line: #c9d0db;
+      --accent: #0f555c;
+      --accent-ink: #08363b;
+      --ok: #1f6b45;
+      --shadow: 0 18px 50px rgba(22, 24, 29, 0.08);
+      --radius: 14px;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Figtree", sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      background:
+        radial-gradient(1200px 600px at 12% -10%, rgba(15, 85, 92, 0.12), transparent 55%),
+        radial-gradient(900px 500px at 100% 8%, rgba(22, 24, 29, 0.08), transparent 50%),
+        linear-gradient(180deg, #d8dde7 0%, var(--mist) 28%, var(--paper) 100%);
+      min-height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+      z-index: 0;
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 4.5rem;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 0.85rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.88rem;
+    }
+    .nav a {
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    .nav a:hover { border-bottom-color: var(--accent-ink); }
+    .nav span { color: var(--ink-soft); }
+    .hero { padding: 0.4rem 0 2.2rem; animation: rise 700ms ease both; }
+    .brand {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      margin: 0 0 1rem;
+      max-width: 14ch;
+    }
+    .hero h1 {
+      font-family: "Syne", sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+      letter-spacing: -0.02em;
+      margin: 0 0 0.55rem;
+      color: var(--ink-soft);
+    }
+    .hero p { margin: 0; max-width: 40rem; color: var(--ink-soft); }
+    .meta { margin-top: 1.1rem; font-size: 0.88rem; color: var(--ink-soft); }
+    .filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1.15rem;
+    }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      color: var(--ok);
+      background: color-mix(in srgb, var(--ok) 12%, white);
+      border: 1px solid color-mix(in srgb, var(--ok) 22%, white);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 780px) {
+      .grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    }
+    .product {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding: 1.1rem;
+      background: color-mix(in srgb, var(--panel) 88%, white);
+      border: 1px solid color-mix(in srgb, var(--line) 70%, white);
+      border-radius: calc(var(--radius) + 4px);
+      box-shadow: var(--shadow);
+      animation: rise 800ms ease both;
+    }
+    .product:nth-child(2) { animation-delay: 60ms; }
+    .product:nth-child(3) { animation-delay: 120ms; }
+    .product:nth-child(4) { animation-delay: 180ms; }
+    .shot {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: radial-gradient(circle at 30% 20%, #2a2e36, #121417 70%);
+    }
+    .shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 420ms ease;
+      background: #fff;
+    }
+    .product:hover .shot img { transform: scale(1.03); }
+    .caption { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+    .product h2 {
+      font-family: "Syne", sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .rank {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .price-block { display: grid; gap: 0.3rem; }
+    .price {
+      margin: 0;
+      font-family: "Syne", sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+    }
+    .price-note { margin: 0; font-size: 0.86rem; color: var(--ink-soft); }
+    .specs { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+    .why { margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
+    .buys { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.15rem; }
+    .buy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: white;
+      background: var(--accent);
+      border: 1px solid var(--accent-ink);
+      border-radius: 999px;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+    .buy:hover { background: var(--accent-ink); transform: translateY(-1px); }
+    .buy.secondary {
+      color: var(--accent-ink);
+      background: transparent;
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    }
+    .buy.secondary:hover { background: color-mix(in srgb, var(--accent) 10%, white); }
+    .ship {
+      margin: 0.1rem 0 0;
+      font-size: 0.82rem;
+      color: var(--ink-soft);
+    }
+    .foot {
+      margin-top: 2.2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      animation: rise 900ms ease both;
+    }
+    .foot a {
+      color: var(--accent-ink);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav" aria-label="Boards">
+      <a href="../fiio-fosi-stacks/">Combo board</a>
+      <span>·</span>
+      <span>Tube-free amps</span>
+    </nav>
+
+    <header class="hero">
+      <p class="brand">No tubes</p>
+      <h1>Amp shortlist for the DP11 stack</h1>
+      <p>
+        Same brief as the MC331 — hi-fi, cheap, Israel, Bluetooth, remote —
+        without the glass-tube look. Optical kept so the CD stays digital.
+      </p>
+      <div class="filter" aria-label="Requirements">
+        <span class="chip">Hi-fi</span>
+        <span class="chip">Cheap</span>
+        <span class="chip">Israel</span>
+        <span class="chip">Bluetooth</span>
+        <span class="chip">Remote</span>
+        <span class="chip">No tubes</span>
+        <span class="chip">Optical</span>
+      </div>
+      <p class="meta">FX ≈ ₪3.31 / $1 · prices are product + typical IL shipping · Nov 28, 2026</p>
+    </header>
+
+    <div class="grid">
+      <article class="product">
+        <div class="shot">
+          <img src="da2120.jpg" alt="Fosi DA2120C black DAC amplifier with LED display and remote" width="1000" height="1000" loading="eager" />
+        </div>
+        <p class="rank">Closest Fosi swap</p>
+        <h2>Fosi DA2120A / C</h2>
+        <p class="caption">Flat black mini · LED readout · remote in frame — no copper glow</p>
+        <div class="price-block">
+          <p class="price">₪430–530</p>
+          <p class="price-note">A ≈ ₪430 · C ≈ ₪530 · Fosi Standard to IL often ₪0</p>
+        </div>
+        <p class="specs">BT · optical · remote · solid-state · A is lighter power, C pushes harder</p>
+        <p class="why">Same brand language as the MC331, minus the tube theater. Best like-for-like swap.</p>
+        <div class="buys">
+          <a class="buy" href="https://fosiaudio.com/collections/2-1-channel-amplifier" target="_blank" rel="noopener noreferrer">Fosi Audio</a>
+          <a class="buy secondary" href="https://www.amazon.com/Fosi-Audio-Bluetooth-Amplifier-Integrated/dp/B07Y89R72P" target="_blank" rel="noopener noreferrer">Amazon · DA2120A</a>
+        </div>
+        <p class="ship">Confirm DA2120 stock on Fosi / Amazon; IL shipping usually free on Fosi Standard.</p>
+      </article>
+
+      <article class="product">
+        <div class="shot">
+          <img src="d03.jpg" alt="AIYIMA D03 black digital stereo amplifier with blue OLED" width="1000" height="1000" loading="eager" />
+        </div>
+        <p class="rank">Best non-Fosi value</p>
+        <h2>AIYIMA D03</h2>
+        <p class="caption">Ribbed black chassis · blue OLED · silver knob — quiet industrial</p>
+        <div class="price-block">
+          <p class="price">≈ ₪530</p>
+          <p class="price-note">With PSU · AIYIMA free shipping to Israel</p>
+        </div>
+        <p class="specs">BT · optical · remote · USB · coax · RCA · sub out</p>
+        <p class="why">Hits every checkbox outside Fosi, at MC331 money, with confirmed free IL freight.</p>
+        <div class="buys">
+          <a class="buy" href="https://www.aiyima.com/products/aiyima-d03-hifi-bluetooth-5-0-audio-amplifier-2-1-wireless-digital-sound-power-subwoofer-amplificador-usb-dac-stereo-audio150wx2" target="_blank" rel="noopener noreferrer">AIYIMA</a>
+        </div>
+        <p class="ship">Pick EU/UK PSU for Israeli mains at checkout.</p>
+      </article>
+
+      <article class="product">
+        <div class="shot">
+          <img src="a80.jpg" alt="AIYIMA A80 black amplifier with color VU display" width="1000" height="1000" loading="eager" />
+        </div>
+        <p class="rank">More finished object</p>
+        <h2>AIYIMA A80</h2>
+        <p class="caption">Color VU on glass · one knob · digital meters, not glass tubes</p>
+        <div class="price-block">
+          <p class="price">≈ ₪760</p>
+          <p class="price-note">With PSU · AIYIMA free shipping to Israel</p>
+        </div>
+        <p class="specs">BT aptX HD · optical · remote · ESS DAC · USB-C · coax · RCA/TRS</p>
+        <p class="why">Step up in DAC and presence. Screen carries the “living” meter look without tubes.</p>
+        <div class="buys">
+          <a class="buy" href="https://www.aiyima.com/products/aiyima-a80" target="_blank" rel="noopener noreferrer">AIYIMA</a>
+        </div>
+        <p class="ship">Choose EU power supply for Israel.</p>
+      </article>
+
+      <article class="product">
+        <div class="shot">
+          <img src="air-amp.jpg" alt="FiiO Air Amp matte black streaming amplifier with blue ring knobs" width="1000" height="1000" loading="eager" />
+        </div>
+        <p class="rank">Local FiiO match</p>
+        <h2>FiiO Air Amp</h2>
+        <p class="caption">Matte black pebble · twin knobs · soft blue rings — brand-aligned with DP11</p>
+        <div class="price-block">
+          <p class="price">₪1,199</p>
+          <p class="price-note">Turtle Israel · local warranty · shipping within IL</p>
+        </div>
+        <p class="specs">BT · optical · remote · streaming · Wi-Fi · Roon Ready</p>
+        <p class="why">Not the cheap lane — but local stock, clean finish, and same brand family as the CD.</p>
+        <div class="buys">
+          <a class="buy" href="https://www.turtle.co.il/fiio-air-amp-streaming-amplifier" target="_blank" rel="noopener noreferrer">Turtle</a>
+          <a class="buy secondary" href="https://hifigo.com/products/fiio-air-amp" target="_blank" rel="noopener noreferrer">HiFiGo</a>
+        </div>
+        <p class="ship">Turtle is the Israel path; check HiFiGo cart for IL before ordering abroad.</p>
+      </article>
+    </div>
+
+    <p class="foot">
+      Combo board stays live:
+      <a href="../fiio-fosi-stacks/">DP11 + MC331 stack</a>
+      · this page is amp alternatives only.
+    </p>
+  </div>
+</body>
+</html>
