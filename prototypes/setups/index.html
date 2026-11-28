@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Living-room setups · DP11 + amp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #16181d;
+      --ink-soft: #3a404c;
+      --mist: #e4e8ef;
+      --paper: #f3f5f8;
+      --panel: #fafbfc;
+      --line: #c9d0db;
+      --accent: #0f555c;
+      --accent-ink: #08363b;
+      --ok: #1f6b45;
+      --cable: #6b4f2a;
+      --shadow: 0 18px 50px rgba(22, 24, 29, 0.08);
+      --radius: 14px;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Figtree", sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+      background:
+        radial-gradient(1200px 600px at 12% -10%, rgba(15, 85, 92, 0.12), transparent 55%),
+        radial-gradient(900px 500px at 100% 8%, rgba(22, 24, 29, 0.08), transparent 50%),
+        linear-gradient(180deg, #d8dde7 0%, var(--mist) 28%, var(--paper) 100%);
+      min-height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+      z-index: 0;
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.2rem 0 4.5rem;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 0.85rem;
+      margin-bottom: 1.3rem;
+      font-size: 0.88rem;
+    }
+    .nav a {
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    .nav span { color: var(--ink-soft); }
+    .hero { padding: 0.2rem 0 1.8rem; animation: rise 700ms ease both; }
+    .brand {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.2rem, 7vw, 3.8rem);
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      margin: 0 0 0.9rem;
+      max-width: 14ch;
+    }
+    .hero h1 {
+      font-family: "Syne", sans-serif;
+      font-weight: 600;
+      font-size: clamp(1.08rem, 2.4vw, 1.35rem);
+      letter-spacing: -0.02em;
+      margin: 0 0 0.5rem;
+      color: var(--ink-soft);
+    }
+    .hero p { margin: 0; max-width: 42rem; color: var(--ink-soft); }
+    .meta { margin-top: 1rem; font-size: 0.86rem; color: var(--ink-soft); }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1.15rem;
+    }
+    .toc a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-ink);
+      background: color-mix(in srgb, var(--accent) 10%, white);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+      border-radius: 999px;
+      padding: 0.4rem 0.75rem;
+    }
+    .option {
+      margin-top: 1.5rem;
+      background: color-mix(in srgb, var(--panel) 90%, white);
+      border: 1px solid color-mix(in srgb, var(--line) 70%, white);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: rise 800ms ease both;
+    }
+    .option-head {
+      padding: 1.15rem 1.25rem 1rem;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--panel) 80%, #fff));
+    }
+    .option-head .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ok);
+      margin-bottom: 0.35rem;
+    }
+    .option-head h2 {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(1.25rem, 3vw, 1.55rem);
+      letter-spacing: -0.03em;
+      margin: 0 0 0.35rem;
+    }
+    .option-head .lede {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      max-width: 48rem;
+    }
+    .option-body { padding: 1.2rem 1.25rem 1.35rem; }
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 720px) {
+      .pair { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    }
+    .gear {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .shot {
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #111;
+    }
+    .shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #fff;
+    }
+    .gear h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 1.05rem;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .gear .role {
+      margin: 0;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .gear p { margin: 0; color: var(--ink-soft); font-size: 0.9rem; }
+    .price {
+      font-family: "Syne", sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0;
+    }
+    .wiring {
+      margin-top: 1.25rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--line);
+    }
+    .wiring h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 1rem;
+      margin: 0 0 0.65rem;
+    }
+    .flow {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.45rem;
+    }
+    .flow li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.65rem;
+      align-items: start;
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--cable) 6%, white);
+      border: 1px solid color-mix(in srgb, var(--cable) 18%, var(--line));
+    }
+    .flow .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fff;
+      background: var(--cable);
+      border-radius: 6px;
+      padding: 0.28rem 0.45rem;
+      white-space: nowrap;
+    }
+    .flow .tag.power { background: var(--accent); }
+    .flow .tag.speaker { background: var(--ink); }
+    .flow strong { display: block; font-size: 0.95rem; }
+    .flow span { display: block; font-size: 0.84rem; color: var(--ink-soft); margin-top: 0.15rem; }
+    .cables {
+      margin-top: 1rem;
+    }
+    .cables h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 1rem;
+      margin: 0 0 0.55rem;
+    }
+    .cables table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .cables th, .cables td {
+      text-align: left;
+      padding: 0.55rem 0.4rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .cables th {
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+    .cables td:last-child { color: var(--ink-soft); }
+    .buys {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+    .buy {
+      display: inline-flex;
+      text-decoration: none;
+      color: #fff;
+      background: var(--accent);
+      border: 1px solid var(--accent-ink);
+      border-radius: 999px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .buy.secondary {
+      color: var(--accent-ink);
+      background: transparent;
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    }
+    .note {
+      margin: 0.85rem 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+    .shared {
+      margin-top: 2rem;
+      padding: 1.2rem 1.25rem;
+      border-radius: calc(var(--radius) + 4px);
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--panel) 92%, white);
+    }
+    .shared h2 {
+      font-family: "Syne", sans-serif;
+      font-size: 1.15rem;
+      margin: 0 0 0.45rem;
+    }
+    .shared p { margin: 0 0 0.75rem; color: var(--ink-soft); font-size: 0.92rem; }
+    .foot {
+      margin-top: 1.75rem;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+    .foot a {
+      color: var(--accent-ink);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav" aria-label="Boards">
+      <span>Full setups</span>
+      <span>·</span>
+      <a href="../amp-alts/">Tube-free amp list</a>
+    </nav>
+
+    <header class="hero">
+      <p class="brand">Full setups</p>
+      <h1>DP11 + amp + the cables that actually fit</h1>
+      <p>
+        Living-room path: TV on optical into the amp, CD into the amp on a free digital
+        (or analog) input, volume from the sofa. DP11 keeps its own IR remote for discs —
+        it has no app and no volume of its own.
+      </p>
+      <div class="toc">
+        <a href="#opt-a">A · FiiO Air Amp</a>
+        <a href="#opt-b">B · LEVEL 1</a>
+        <a href="#opt-c">C · AIYIMA D03</a>
+        <a href="#opt-d">D · Fosi DA2120</a>
+      </div>
+      <p class="meta">Cable lengths assume TV / shelf ~1.5–3 m apart · Israel-friendly buys noted · Nov 28, 2026</p>
+    </header>
+
+    <!-- OPTION A -->
+    <section class="option" id="opt-a">
+      <div class="option-head">
+        <p class="badge">Option A · recommended</p>
+        <h2>FiiO DP11 + FiiO Air Amp</h2>
+        <p class="lede">
+          Same brand language, near-matching width, optical for TV, coax for CD,
+          IR remote + FiiO app for volume. The clean living-room stack.
+        </p>
+      </div>
+      <div class="option-body">
+        <div class="pair">
+          <article class="gear">
+            <div class="shot">
+              <img src="dp11.jpg" alt="FiiO DP11 Black desktop CD player" width="1200" height="675" loading="eager" />
+            </div>
+            <p class="role">CD / transport</p>
+            <h3>FiiO DP11 Black 220V</h3>
+            <p class="price">≈ ₪612–642 landed</p>
+            <p>IR remote for play/skip only · no app · no volume</p>
+          </article>
+          <article class="gear">
+            <div class="shot">
+              <img src="air-amp.jpg" alt="FiiO Air Amp black streaming amplifier" width="1000" height="1000" loading="eager" />
+            </div>
+            <p class="role">Amp / volume brain</p>
+            <h3>FiiO Air Amp Black</h3>
+            <p class="price">₪1,199 · Turtle</p>
+            <p>Optical · coax · RCA · BT · IR remote · FiiO Control app</p>
+          </article>
+        </div>
+
+        <div class="wiring">
+          <h3>Signal map</h3>
+          <ul class="flow">
+            <li>
+              <span class="tag">TV</span>
+              <div>
+                <strong>TV optical out → Air Amp OPT</strong>
+                <span>Toslink · leave the Air Amp on OPT when watching</span>
+              </div>
+            </li>
+            <li>
+              <span class="tag">CD</span>
+              <div>
+                <strong>DP11 coaxial out → Air Amp COAX</strong>
+                <span>Best digital path; keeps optical free for the TV. Alternate: DP11 RCA → Air Amp LINE</span>
+              </div>
+            </li>
+            <li>
+              <span class="tag speaker">SPK</span>
+              <div>
+                <strong>Air Amp speaker posts → your ~30W speakers</strong>
+                <span>Banana plugs or bare wire · keep left/right polarity consistent</span>
+              </div>
+            </li>
+            <li>
+              <span class="tag power">PWR</span>
+              <div>
+                <strong>DP11 AC cord · Air Amp 48V brick (in box)</strong>
+                <span>Two wall outlets or one power strip near the stack</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cables">
+          <h3>Buy list · cables</h3>
+          <table>
+            <thead>
+              <tr><th>Cable</th><th>Spec</th><th>Why this</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Optical Toslink</td>
+                <td>1.5–3 m · square plug both ends</td>
+                <td>TV → Air Amp. Any decent fiber; avoid sharp bends.</td>
+              </tr>
+              <tr>
+                <td>Digital coax RCA</td>
+                <td>75 Ω · 1–2 m · RCA–RCA</td>
+                <td>DP11 → Air Amp. Must be 75 Ω digital (not generic audio RCA if you can help it).</td>
+              </tr>
+              <tr>
+                <td>Speaker cable</td>
+                <td>2× 2–4 m · 14–16 AWG · bananas optional</td>
+                <td>Amp → speakers. Oxygen-free copper is fine; skip exotic pricing.</td>
+              </tr>
+              <tr>
+                <td>Optional RCA stereo</td>
+                <td>1–1.5 m dual RCA</td>
+                <td>Only if you prefer DP11 analog LO → Air Amp LINE instead of coax.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="buys">
+          <a class="buy" href="https://www.aliexpress.com/item/1005013407868611.html" target="_blank" rel="noopener noreferrer">DP11 · AliExpress</a>
+          <a class="buy" href="https://www.turtle.co.il/fiio-air-amp-streaming-amplifier" target="_blank" rel="noopener noreferrer">Air Amp · Turtle</a>
+          <a class="buy secondary" href="https://www.turtle.co.il/" target="_blank" rel="noopener noreferrer">Turtle · cables locally</a>
+        </div>
+        <p class="note">Remote life: DP11 IR for discs · Air Amp IR or FiiO app for volume / input. Stack total gear ≈ ₪1,810–1,840 before speaker cable.</p>
+      </div>
+    </section>
+
+    <!-- OPTION B -->
+    <section class="option" id="opt-b">
+      <div class="option-head">
+        <p class="badge">Option B · FiiO app · lower spend</p>
+        <h2>FiiO DP11 + Jade Audio LEVEL 1</h2>
+        <p class="lede">
+          App volume from the sofa (no plastic amp remote). Wood-top desktop look —
+          not a visual twin to the DP11. No optical on the amp, so the TV needs one extra adapter.
+        </p>
+      </div>
+      <div class="option-body">
+        <div class="pair">
+          <article class="gear">
+            <div class="shot">
+              <img src="dp11.jpg" alt="FiiO DP11 Black" width="1200" height="675" loading="lazy" />
+            </div>
+            <p class="role">CD / transport</p>
+            <h3>FiiO DP11 Black 220V</h3>
+            <p class="price">≈ ₪612–642</p>
+            <p>Use analog RCA out here so coax stays free for the TV path</p>
+          </article>
+          <article class="gear">
+            <div class="shot">
+              <img src="level1.jpg" alt="FiiO Jade Audio LEVEL 1 amplifier" width="750" height="452" loading="lazy" />
+            </div>
+            <p class="role">Amp · app volume</p>
+            <h3>Jade Audio LEVEL 1</h3>
+            <p class="price">≈ ₪460–530 band</p>
+            <p>Coax · USB · RCA · BT · FiiO Control volume · no IR remote · no optical</p>
+          </article>
+        </div>
+
+        <div class="wiring">
+          <h3>Signal map</h3>
+          <ul class="flow">
+            <li>
+              <span class="tag">TV</span>
+              <div>
+                <strong>TV optical → optical-to-coax converter → LEVEL 1 COAX</strong>
+                <span>LEVEL 1 has no Toslink. Tiny converter box (~₪40–80) unlocks the TV.</span>
+              </div>
+            </li>
+            <li>
+              <span class="tag">CD</span>
+              <div>
+                <strong>DP11 RCA LO → LEVEL 1 LINE IN</strong>
+                <span>Uses the DP11’s built-in DAC. Keeps the single coax jack free for the TV.</span>
+              </div>
+            </li>
+            <li>
+              <span class="tag speaker">SPK</span>
+              <div>
+                <strong>LEVEL 1 speaker posts → speakers</strong>
+                <span>Same banana / bare-wire story as Option A</span>
+              </div>
+            </li>
+            <li>
+              <span class="tag power">PWR</span>
+              <div>
+                <strong>DP11 AC · LEVEL 1 48V brick · converter USB/DC if needed</strong>
+                <span>Volume from FiiO Control over Bluetooth — phone stays the remote</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cables">
+          <h3>Buy list · cables + adapter</h3>
+          <table>
+            <thead>
+              <tr><th>Piece</th><th>Spec</th><th>Why this</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Optical Toslink</td>
+                <td>1–2 m</td>
+                <td>TV → converter box</td>
+              </tr>
+              <tr>
+                <td>Optical → coax converter</td>
+                <td>Toslink in · RCA coax out · with PSU</td>
+                <td>Required. Search “digital optical to coaxial converter”</td>
+              </tr>
+              <tr>
+                <td>Digital coax RCA</td>
+                <td>75 Ω · short 0.5–1.5 m</td>
+                <td>Converter → LEVEL 1 coax</td>
+              </tr>
+              <tr>
+                <td>Stereo RCA</td>
+                <td>1–1.5 m dual RCA</td>
+                <td>DP11 LO → LEVEL 1 LINE</td>
+              </tr>
+              <tr>
+                <td>Speaker cable</td>
+                <td>2× 2–4 m · 14–16 AWG</td>
+                <td>Amp → speakers</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="buys">
+          <a class="buy" href="https://www.fiio.com/LEVEL_1" target="_blank" rel="noopener noreferrer">LEVEL 1 · FiiO</a>
+          <a class="buy secondary" href="https://www.aliexpress.com/w/wholesale-optical-to-coaxial-converter.html" target="_blank" rel="noopener noreferrer">Optical→coax converters</a>
+        </div>
+        <p class="note">App EQ on LEVEL 1 only works on digital inputs — so the TV path (coax) gets PEQ; the CD analog LINE path does not. Fine for most rooms.</p>
+      </div>
+    </section>
+
+    <!-- OPTION C -->
+    <section class="option" id="opt-c">
+      <div class="option-head">
+        <p class="badge">Option C · best value · free IL ship</p>
+        <h2>FiiO DP11 + AIYIMA D03</h2>
+        <p class="lede">
+          No tubes, confirmed free shipping to Israel from AIYIMA, IR remote for volume,
+          optical + coax both on the amp — same cable logic as Option A, less brand match.
+        </p>
+      </div>
+      <div class="option-body">
+        <div class="pair">
+          <article class="gear">
+            <div class="shot">
+              <img src="dp11.jpg" alt="FiiO DP11 Black" width="1200" height="675" loading="lazy" />
+            </div>
+            <p class="role">CD / transport</p>
+            <h3>FiiO DP11 Black 220V</h3>
+            <p class="price">≈ ₪612–642</p>
+          </article>
+          <article class="gear">
+            <div class="shot">
+              <img src="d03.jpg" alt="AIYIMA D03 amplifier" width="1000" height="1000" loading="lazy" />
+            </div>
+            <p class="role">Amp</p>
+            <h3>AIYIMA D03</h3>
+            <p class="price">≈ ₪530 with PSU</p>
+            <p>BT · optical · coax · USB · RCA · IR remote · EU PSU for IL mains</p>
+          </article>
+        </div>
+
+        <div class="wiring">
+          <h3>Signal map</h3>
+          <ul class="flow">
+            <li>
+              <span class="tag">TV</span>
+              <div>
+                <strong>TV optical → D03 OPT</strong>
+                <span>Direct Toslink · no adapter</span>
+              </div>
+            </li>
+            <li>
+              <span class="tag">CD</span>
+              <div>
+                <strong>DP11 coaxial → D03 COAX</strong>
+                <span>Alternate: DP11 RCA → D03 RCA</span>
+              </div>
+            </li>
+            <li>
+              <span class="tag speaker">SPK</span>
+              <div>
+                <strong>D03 banana posts → speakers</strong>
+                <span>Optional: active sub on D03 sub out later</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cables">
+          <h3>Buy list · cables</h3>
+          <table>
+            <thead>
+              <tr><th>Cable</th><th>Spec</th><th>Why this</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Optical Toslink</td>
+                <td>1.5–3 m</td>
+                <td>TV → D03</td>
+              </tr>
+              <tr>
+                <td>Digital coax RCA</td>
+                <td>75 Ω · 1–2 m</td>
+                <td>DP11 → D03</td>
+              </tr>
+              <tr>
+                <td>Speaker cable</td>
+                <td>2× 2–4 m · bananas optional</td>
+                <td>D03 → speakers</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="buys">
+          <a class="buy" href="https://www.aiyima.com/products/aiyima-d03-hifi-bluetooth-5-0-audio-amplifier-2-1-wireless-digital-sound-power-subwoofer-amplificador-usb-dac-stereo-audio150wx2" target="_blank" rel="noopener noreferrer">D03 · AIYIMA</a>
+          <a class="buy secondary" href="https://www.aliexpress.com/item/1005013407868611.html" target="_blank" rel="noopener noreferrer">DP11 · AliExpress</a>
+        </div>
+        <p class="note">Gear ≈ ₪1,140–1,170 before cables. Pick EU/UK PSU at AIYIMA checkout.</p>
+      </div>
+    </section>
+
+    <!-- OPTION D -->
+    <section class="option" id="opt-d">
+      <div class="option-head">
+        <p class="badge">Option D · Fosi · no tubes</p>
+        <h2>FiiO DP11 + Fosi DA2120A / C</h2>
+        <p class="lede">
+          Same checklist as D03 inside the Fosi brand you already looked at — LED face,
+          IR remote, optical + digital inputs, no glass tubes.
+        </p>
+      </div>
+      <div class="option-body">
+        <div class="pair">
+          <article class="gear">
+            <div class="shot">
+              <img src="dp11.jpg" alt="FiiO DP11 Black" width="1200" height="675" loading="lazy" />
+            </div>
+            <p class="role">CD / transport</p>
+            <h3>FiiO DP11 Black 220V</h3>
+            <p class="price">≈ ₪612–642</p>
+          </article>
+          <article class="gear">
+            <div class="shot">
+              <img src="da2120.jpg" alt="Fosi DA2120C amplifier" width="1000" height="1000" loading="lazy" />
+            </div>
+            <p class="role">Amp</p>
+            <h3>Fosi DA2120A or C</h3>
+            <p class="price">₪430–530 · often ₪0 IL Standard ship</p>
+            <p>A is enough for ~30W speakers · C if you want more headroom</p>
+          </article>
+        </div>
+
+        <div class="wiring">
+          <h3>Signal map</h3>
+          <ul class="flow">
+            <li>
+              <span class="tag">TV</span>
+              <div>
+                <strong>TV optical → DA2120 OPT</strong>
+                <span>Direct Toslink</span>
+              </div>
+            </li>
+            <li>
+              <span class="tag">CD</span>
+              <div>
+                <strong>DP11 coaxial → DA2120 COAX</strong>
+                <span>Or DP11 RCA → AUX / RCA on the Fosi</span>
+              </div>
+            </li>
+            <li>
+              <span class="tag speaker">SPK</span>
+              <div>
+                <strong>DA2120 speaker out → speakers</strong>
+                <span>Sub out available if you add an active sub later</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cables">
+          <h3>Buy list · cables</h3>
+          <table>
+            <thead>
+              <tr><th>Cable</th><th>Spec</th><th>Why this</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Optical Toslink</td>
+                <td>1.5–3 m</td>
+                <td>TV → Fosi</td>
+              </tr>
+              <tr>
+                <td>Digital coax RCA</td>
+                <td>75 Ω · 1–2 m</td>
+                <td>DP11 → Fosi</td>
+              </tr>
+              <tr>
+                <td>Speaker cable</td>
+                <td>2× 2–4 m</td>
+                <td>Fosi → speakers</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="buys">
+          <a class="buy" href="https://fosiaudio.com/collections/2-1-channel-amplifier" target="_blank" rel="noopener noreferrer">Fosi · DA2120 family</a>
+          <a class="buy secondary" href="https://www.amazon.com/Fosi-Audio-Bluetooth-Amplifier-Integrated/dp/B07Y89R72P" target="_blank" rel="noopener noreferrer">Amazon · DA2120A</a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="shared">
+      <h2>One cable rule for every option</h2>
+      <p>
+        Give the <strong>TV the optical jack</strong> on the amp. Give the <strong>DP11 coaxial</strong>
+        (or RCA if coax is taken). That way you never unplug when switching from Netflix to a disc —
+        only change input on the amp remote / app.
+      </p>
+      <p>
+        Length tip: measure TV → shelf before buying Toslink. Fiber hates tight corners —
+        leave slack, don’t pinch in furniture.
+      </p>
+      <p style="margin:0">
+        Local cable shopping in Israel: Turtle / KSP / Zap for Toslink, RCA, and speaker wire
+        if you want next-day instead of waiting on AliExpress.
+      </p>
+    </aside>
+
+    <p class="foot">
+      Amp-only browser:
+      <a href="../amp-alts/">Tube-free amp shortlist</a>
+      · DP11 has IR only (no FiiO app) · volume always lives on the amp.
+    </p>
+  </div>
+</body>
+</html>
