@@ -20,7 +20,7 @@
       --ok: #1f6b45;
       --shadow: 0 18px 50px rgba(22, 24, 29, 0.08);
       --radius: 14px;
-      --max: 1080px;
+      --max: 1120px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -68,7 +68,7 @@
     }
     .nav a:hover { border-bottom-color: var(--accent-ink); }
     .nav span { color: var(--ink-soft); }
-    .hero { padding: 0.4rem 0 2.2rem; animation: rise 700ms ease both; }
+    .hero { padding: 0.4rem 0 2rem; animation: rise 700ms ease both; }
     .brand {
       font-family: "Syne", sans-serif;
       font-weight: 800;
@@ -86,7 +86,7 @@
       margin: 0 0 0.55rem;
       color: var(--ink-soft);
     }
-    .hero p { margin: 0; max-width: 40rem; color: var(--ink-soft); }
+    .hero p { margin: 0; max-width: 42rem; color: var(--ink-soft); }
     .meta { margin-top: 1.1rem; font-size: 0.88rem; color: var(--ink-soft); }
     .filter {
       display: flex;
@@ -104,36 +104,47 @@
       background: color-mix(in srgb, var(--ok) 12%, white);
       border: 1px solid color-mix(in srgb, var(--ok) 22%, white);
     }
+    .tier {
+      margin: 2rem 0 0.85rem;
+      font-family: "Syne", sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      color: var(--ink-soft);
+    }
     .grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.25rem;
+      gap: 1.15rem;
     }
-    @media (min-width: 780px) {
-      .grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: 1fr 1fr; gap: 1.35rem; }
+    }
+    @media (min-width: 1040px) {
+      .grid.triple { grid-template-columns: 1fr 1fr 1fr; }
     }
     .product {
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-      padding: 1.1rem;
+      gap: 0.75rem;
+      padding: 1rem;
       background: color-mix(in srgb, var(--panel) 88%, white);
       border: 1px solid color-mix(in srgb, var(--line) 70%, white);
       border-radius: calc(var(--radius) + 4px);
       box-shadow: var(--shadow);
       animation: rise 800ms ease both;
     }
-    .product:nth-child(2) { animation-delay: 60ms; }
-    .product:nth-child(3) { animation-delay: 120ms; }
-    .product:nth-child(4) { animation-delay: 180ms; }
+    .product:nth-child(2) { animation-delay: 40ms; }
+    .product:nth-child(3) { animation-delay: 80ms; }
+    .product:nth-child(4) { animation-delay: 120ms; }
     .shot {
       position: relative;
       aspect-ratio: 1 / 1;
       border-radius: var(--radius);
       overflow: hidden;
       border: 1px solid var(--line);
-      background: radial-gradient(circle at 30% 20%, #2a2e36, #121417 70%);
+      background: #111;
     }
+    .shot.wide { aspect-ratio: 16 / 10; }
     .shot img {
       width: 100%;
       height: 100%;
@@ -143,32 +154,32 @@
       background: #fff;
     }
     .product:hover .shot img { transform: scale(1.03); }
-    .caption { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
+    .caption { margin: 0; font-size: 0.86rem; color: var(--ink-soft); }
     .product h2 {
       font-family: "Syne", sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       letter-spacing: -0.02em;
       margin: 0;
     }
     .rank {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--accent);
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
-    .price-block { display: grid; gap: 0.3rem; }
+    .price-block { display: grid; gap: 0.25rem; }
     .price {
       margin: 0;
       font-family: "Syne", sans-serif;
       font-weight: 700;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       letter-spacing: -0.03em;
     }
-    .price-note { margin: 0; font-size: 0.86rem; color: var(--ink-soft); }
-    .specs { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
-    .why { margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
-    .buys { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.15rem; }
+    .price-note { margin: 0; font-size: 0.84rem; color: var(--ink-soft); }
+    .specs { margin: 0; color: var(--ink-soft); font-size: 0.92rem; }
+    .why { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+    .buys { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.1rem; }
     .buy {
       display: inline-flex;
       align-items: center;
@@ -178,8 +189,8 @@
       background: var(--accent);
       border: 1px solid var(--accent-ink);
       border-radius: 999px;
-      padding: 0.55rem 0.95rem;
-      font-size: 0.88rem;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.86rem;
       font-weight: 600;
       transition: background 180ms ease, transform 180ms ease;
     }
@@ -191,8 +202,8 @@
     }
     .buy.secondary:hover { background: color-mix(in srgb, var(--accent) 10%, white); }
     .ship {
-      margin: 0.1rem 0 0;
-      font-size: 0.82rem;
+      margin: 0.05rem 0 0;
+      font-size: 0.8rem;
       color: var(--ink-soft);
     }
     .foot {
@@ -209,6 +220,19 @@
       text-decoration: none;
       border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
     }
+    .skipped {
+      margin-top: 1.75rem;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+    .skipped h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 1rem;
+      margin: 0 0 0.45rem;
+      color: var(--ink);
+    }
+    .skipped ul { margin: 0; padding-left: 1.15rem; }
+    .skipped li { margin: 0.2rem 0; }
     @keyframes rise {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
@@ -228,107 +252,207 @@
 
     <header class="hero">
       <p class="brand">No tubes</p>
-      <h1>Amp shortlist for the DP11 stack</h1>
+      <h1>Wider amp shortlist for the DP11 stack</h1>
       <p>
         Same brief as the MC331 — hi-fi, cheap, Israel, Bluetooth, remote —
-        without the glass-tube look. Optical kept so the CD stays digital.
+        without glass tubes. Optical kept so the CD stays digital.
+        Expanded beyond Fosi / AIYIMA into SMSL, Dynavox, and WiiM.
       </p>
       <div class="filter" aria-label="Requirements">
         <span class="chip">Hi-fi</span>
-        <span class="chip">Cheap</span>
+        <span class="chip">Cheap → mid</span>
         <span class="chip">Israel</span>
         <span class="chip">Bluetooth</span>
         <span class="chip">Remote</span>
         <span class="chip">No tubes</span>
         <span class="chip">Optical</span>
+        <span class="chip">Class D</span>
       </div>
-      <p class="meta">FX ≈ ₪3.31 / $1 · prices are product + typical IL shipping · Nov 28, 2026</p>
+      <p class="meta">8 options · FX ≈ ₪3.31 / $1 · Nov 28, 2026</p>
     </header>
 
-    <div class="grid">
+    <p class="tier">Budget lane · under ~₪550 landed product</p>
+    <div class="grid triple">
+      <article class="product">
+        <div class="shot">
+          <img src="a50pro.jpg" alt="SMSL A50 Pro black mini amplifier with LED display" width="1000" height="1000" loading="eager" />
+        </div>
+        <p class="rank">Cheapest full checklist</p>
+        <h2>SMSL A50 Pro</h2>
+        <p class="caption">Tiny black slab · LED · one knob — almost invisible on a shelf</p>
+        <div class="price-block">
+          <p class="price">≈ ₪286</p>
+          <p class="price-note">$86 · confirm IL shipping at checkout / AliExpress</p>
+        </div>
+        <p class="specs">BT · optical · remote · HDMI ARC · USB · 2.1</p>
+        <p class="why">Smallest money that still clears every box. Prefer digital inputs (AUX can be noisy).</p>
+        <div class="buys">
+          <a class="buy" href="https://smsl.shop/products/a50pro" target="_blank" rel="noopener noreferrer">SMSL shop</a>
+          <a class="buy secondary" href="https://www.hifi-express.com/products/smsl-a50pro" target="_blank" rel="noopener noreferrer">HiFi-Express</a>
+        </div>
+        <p class="ship">Official cart may not quote IL — use AliExpress SMSL store if needed.</p>
+      </article>
+
       <article class="product">
         <div class="shot">
           <img src="da2120.jpg" alt="Fosi DA2120C black DAC amplifier with LED display and remote" width="1000" height="1000" loading="eager" />
         </div>
         <p class="rank">Closest Fosi swap</p>
         <h2>Fosi DA2120A / C</h2>
-        <p class="caption">Flat black mini · LED readout · remote in frame — no copper glow</p>
+        <p class="caption">Flat black mini · LED · remote — same brand, no copper glow</p>
         <div class="price-block">
           <p class="price">₪430–530</p>
-          <p class="price-note">A ≈ ₪430 · C ≈ ₪530 · Fosi Standard to IL often ₪0</p>
+          <p class="price-note">A ≈ ₪430 · C ≈ ₪530 · Fosi Standard often ₪0</p>
         </div>
-        <p class="specs">BT · optical · remote · solid-state · A is lighter power, C pushes harder</p>
-        <p class="why">Same brand language as the MC331, minus the tube theater. Best like-for-like swap.</p>
+        <p class="specs">BT · optical · remote · solid-state · A lighter, C stronger</p>
+        <p class="why">Like-for-like MC331 replacement inside Fosi’s own lineup.</p>
         <div class="buys">
           <a class="buy" href="https://fosiaudio.com/collections/2-1-channel-amplifier" target="_blank" rel="noopener noreferrer">Fosi Audio</a>
           <a class="buy secondary" href="https://www.amazon.com/Fosi-Audio-Bluetooth-Amplifier-Integrated/dp/B07Y89R72P" target="_blank" rel="noopener noreferrer">Amazon · DA2120A</a>
         </div>
-        <p class="ship">Confirm DA2120 stock on Fosi / Amazon; IL shipping usually free on Fosi Standard.</p>
+        <p class="ship">Confirm stock; DA2120D is the same family with a similar face.</p>
       </article>
 
       <article class="product">
         <div class="shot">
-          <img src="d03.jpg" alt="AIYIMA D03 black digital stereo amplifier with blue OLED" width="1000" height="1000" loading="eager" />
+          <img src="dynavox.jpg" alt="Dynavox DA-300 black amplifier with input LEDs" width="900" height="900" loading="eager" />
+        </div>
+        <p class="rank">EU compact</p>
+        <h2>Dynavox DA-300</h2>
+        <p class="caption">Brushed black · input LED row · HDMI + optical on the face language</p>
+        <div class="price-block">
+          <p class="price">≈ ₪504</p>
+          <p class="price-note">€139 · Audiophonics · ship to IL at checkout</p>
+        </div>
+        <p class="specs">BT · optical · remote · coax · USB stick · HDMI · RCA</p>
+        <p class="why">Clean EU-stock alternative if you want something outside the China desktop brands.</p>
+        <div class="buys">
+          <a class="buy" href="https://www.audiophonics.fr/en/integrated-amplifiers/dynavox-da-300-black-p-22070.html" target="_blank" rel="noopener noreferrer">Audiophonics</a>
+        </div>
+        <p class="ship">Check IL rate in the Audiophonics cart before ordering.</p>
+      </article>
+    </div>
+
+    <p class="tier">Sweet spot · ~₪500–850</p>
+    <div class="grid triple">
+      <article class="product">
+        <div class="shot">
+          <img src="d03.jpg" alt="AIYIMA D03 black digital stereo amplifier with blue OLED" width="1000" height="1000" loading="lazy" />
         </div>
         <p class="rank">Best non-Fosi value</p>
         <h2>AIYIMA D03</h2>
-        <p class="caption">Ribbed black chassis · blue OLED · silver knob — quiet industrial</p>
+        <p class="caption">Ribbed black · blue OLED · silver knob</p>
         <div class="price-block">
           <p class="price">≈ ₪530</p>
           <p class="price-note">With PSU · AIYIMA free shipping to Israel</p>
         </div>
         <p class="specs">BT · optical · remote · USB · coax · RCA · sub out</p>
-        <p class="why">Hits every checkbox outside Fosi, at MC331 money, with confirmed free IL freight.</p>
+        <p class="why">Confirmed free IL freight. Strong everyday pick.</p>
         <div class="buys">
           <a class="buy" href="https://www.aiyima.com/products/aiyima-d03-hifi-bluetooth-5-0-audio-amplifier-2-1-wireless-digital-sound-power-subwoofer-amplificador-usb-dac-stereo-audio150wx2" target="_blank" rel="noopener noreferrer">AIYIMA</a>
         </div>
-        <p class="ship">Pick EU/UK PSU for Israeli mains at checkout.</p>
+        <p class="ship">Choose EU/UK PSU for Israeli mains.</p>
       </article>
 
       <article class="product">
         <div class="shot">
-          <img src="a80.jpg" alt="AIYIMA A80 black amplifier with color VU display" width="1000" height="1000" loading="eager" />
+          <img src="a80.jpg" alt="AIYIMA A80 black amplifier with color VU display" width="1000" height="1000" loading="lazy" />
         </div>
         <p class="rank">More finished object</p>
         <h2>AIYIMA A80</h2>
-        <p class="caption">Color VU on glass · one knob · digital meters, not glass tubes</p>
+        <p class="caption">Color VU on glass · one knob — meters without tubes</p>
         <div class="price-block">
           <p class="price">≈ ₪760</p>
           <p class="price-note">With PSU · AIYIMA free shipping to Israel</p>
         </div>
-        <p class="specs">BT aptX HD · optical · remote · ESS DAC · USB-C · coax · RCA/TRS</p>
-        <p class="why">Step up in DAC and presence. Screen carries the “living” meter look without tubes.</p>
+        <p class="specs">BT aptX HD · optical · remote · ESS DAC · USB-C</p>
+        <p class="why">Step-up DAC and presence. Screen carries the “living” meter look.</p>
         <div class="buys">
           <a class="buy" href="https://www.aiyima.com/products/aiyima-a80" target="_blank" rel="noopener noreferrer">AIYIMA</a>
         </div>
-        <p class="ship">Choose EU power supply for Israel.</p>
+        <p class="ship">Pick EU power supply for Israel.</p>
       </article>
 
       <article class="product">
         <div class="shot">
-          <img src="air-amp.jpg" alt="FiiO Air Amp matte black streaming amplifier with blue ring knobs" width="1000" height="1000" loading="eager" />
+          <img src="ao300.jpg" alt="SMSL AO300 PRO black DAC headphone and power amplifier" width="800" height="800" loading="lazy" />
+        </div>
+        <p class="rank">All-in-one desktop</p>
+        <h2>SMSL AO300 PRO</h2>
+        <p class="caption">Black bar · display · headphone outs + speaker power</p>
+        <div class="price-block">
+          <p class="price">≈ ₪813</p>
+          <p class="price-note">~$246 · LDAC Bluetooth · HDMI eARC</p>
+        </div>
+        <p class="specs">BT LDAC · optical · remote · USB · coax · RCA · HP outs</p>
+        <p class="why">If you want DAC + speaker amp + headphones in one quiet black object.</p>
+        <div class="buys">
+          <a class="buy" href="https://thehificat.com/products/smsl-ao300-pro" target="_blank" rel="noopener noreferrer">The HiFi Cat</a>
+          <a class="buy secondary" href="https://www.linsoul.com/products/smsl-ao300-pro" target="_blank" rel="noopener noreferrer">Linsoul</a>
+        </div>
+        <p class="ship">Confirm Israel in cart; Linsoul often free over a small minimum.</p>
+      </article>
+    </div>
+
+    <p class="tier">Local / brand-aligned · stretch budget</p>
+    <div class="grid">
+      <article class="product">
+        <div class="shot">
+          <img src="air-amp.jpg" alt="FiiO Air Amp matte black streaming amplifier" width="1000" height="1000" loading="lazy" />
         </div>
         <p class="rank">Local FiiO match</p>
         <h2>FiiO Air Amp</h2>
-        <p class="caption">Matte black pebble · twin knobs · soft blue rings — brand-aligned with DP11</p>
+        <p class="caption">Matte black pebble · twin knobs · soft blue rings</p>
         <div class="price-block">
           <p class="price">₪1,199</p>
-          <p class="price-note">Turtle Israel · local warranty · shipping within IL</p>
+          <p class="price-note">Turtle Israel · local warranty</p>
         </div>
-        <p class="specs">BT · optical · remote · streaming · Wi-Fi · Roon Ready</p>
-        <p class="why">Not the cheap lane — but local stock, clean finish, and same brand family as the CD.</p>
+        <p class="specs">BT · optical · remote · Wi-Fi · Roon Ready · streaming</p>
+        <p class="why">Same brand family as the DP11. Local stock beats overseas risk.</p>
         <div class="buys">
           <a class="buy" href="https://www.turtle.co.il/fiio-air-amp-streaming-amplifier" target="_blank" rel="noopener noreferrer">Turtle</a>
           <a class="buy secondary" href="https://hifigo.com/products/fiio-air-amp" target="_blank" rel="noopener noreferrer">HiFiGo</a>
         </div>
-        <p class="ship">Turtle is the Israel path; check HiFiGo cart for IL before ordering abroad.</p>
+        <p class="ship">Turtle is the Israel path.</p>
+      </article>
+
+      <article class="product">
+        <div class="shot wide">
+          <img src="wiim.jpg" alt="WiiM Amp space gray streaming stereo amplifier" width="1200" height="675" loading="lazy" />
+        </div>
+        <p class="rank">Streaming living-room</p>
+        <h2>WiiM Amp</h2>
+        <p class="caption">Space gray pebble · app + voice remote — lifestyle, not tube theater</p>
+        <div class="price-block">
+          <p class="price">₪1,580–1,699</p>
+          <p class="price-note">Local IL shops · free shipping common</p>
+        </div>
+        <p class="specs">BT · optical · remote · Wi-Fi · HDMI ARC · app streaming</p>
+        <p class="why">If the phone/app is the center of the room. Gray/silver finishes, not matte black.</p>
+        <div class="buys">
+          <a class="buy" href="https://fuse.co.il/product/amp-wiim/" target="_blank" rel="noopener noreferrer">Fuse</a>
+          <a class="buy secondary" href="https://www.zap.co.il/model.aspx?modelid=1264896" target="_blank" rel="noopener noreferrer">Zap compare</a>
+        </div>
+        <p class="ship">Buy local — warranty and returns stay in Israel.</p>
       </article>
     </div>
+
+    <aside class="skipped">
+      <h3>Looked at, then skipped</h3>
+      <ul>
+        <li>Fosi MC351 — solid-state + VU, but <strong>no remote</strong></li>
+        <li>Fosi BT20A MAX — remote, but <strong>no optical</strong></li>
+        <li>SMSL AO200 / SA400 — BT + remote, weak/no optical path</li>
+        <li>Sabaj A20a — no remote</li>
+        <li>Douk ST-01 / ST-02 — tubes again</li>
+        <li>AIYIMA T9 / T9 Pro — tube hybrids</li>
+      </ul>
+    </aside>
 
     <p class="foot">
       Combo board stays live:
       <a href="../fiio-fosi-stacks/">DP11 + MC331 stack</a>
-      · this page is amp alternatives only.
+      · this page is tube-free amp alternatives only.
     </p>
   </div>
 </body>
