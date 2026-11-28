@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Living-room setups · DP11 + amp</title>
+  <title>Living-room setups · DP11 + amp · CD alternatives</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -315,16 +315,128 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+
+    .tabs {
+      display: flex;
+      gap: 0.35rem;
+      margin: 0 0 1.4rem;
+      padding: 0.3rem;
+      background: color-mix(in srgb, white 70%, var(--mist));
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      width: fit-content;
+      max-width: 100%;
+      flex-wrap: wrap;
+    }
+    .tabs button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .tabs button[aria-selected="true"] {
+      background: var(--ink);
+      color: #fff;
+    }
+    .tabs button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .panel[hidden] { display: none; }
+    .alt-intro {
+      margin: 0 0 1.25rem;
+      max-width: 42rem;
+      color: var(--ink-soft);
+    }
+    .alt-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      .alt-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .alt-card {
+      background: color-mix(in srgb, var(--panel) 90%, white);
+      border: 1px solid color-mix(in srgb, var(--line) 70%, white);
+      border-radius: calc(var(--radius) + 4px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: rise 700ms ease both;
+    }
+    .alt-card.baseline {
+      border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+    }
+    .alt-card .shot {
+      aspect-ratio: 16 / 10;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+    }
+    .alt-body { padding: 1rem 1.1rem 1.15rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+    .alt-body .badge {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .alt-card.baseline .badge { color: var(--ok); }
+    .alt-body h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .alt-body .price {
+      font-size: 1.2rem;
+      margin: 0.1rem 0;
+    }
+    .alt-body .price small {
+      display: block;
+      font-family: "Figtree", sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-top: 0.15rem;
+    }
+    .alt-body p { margin: 0; color: var(--ink-soft); font-size: 0.9rem; }
+    .fit {
+      margin-top: 0.35rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--accent) 7%, white);
+      border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+    .alt-body .buys { margin-top: auto; padding-top: 0.75rem; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <nav class="nav" aria-label="Boards">
-      <span>Full setups</span>
+      <span id="nav-label">Full setups</span>
       <span>·</span>
       <a href="../amp-alts/">Tube-free amp list</a>
     </nav>
 
+    <div class="tabs" role="tablist" aria-label="Board views">
+      <button type="button" role="tab" id="tab-setups" aria-controls="panel-setups" aria-selected="true">Full setups</button>
+      <button type="button" role="tab" id="tab-alts" aria-controls="panel-alts" aria-selected="false">CD alternatives</button>
+    </div>
+
+    <div class="panel" id="panel-setups" role="tabpanel" aria-labelledby="tab-setups">
     <header class="hero">
       <p class="brand">Full setups</p>
       <h1>DP11 + amp + the cables that actually fit</h1>
@@ -758,11 +870,149 @@
       </p>
     </aside>
 
+    </div><!-- /panel-setups -->
+
+    <div class="panel" id="panel-alts" role="tabpanel" aria-labelledby="tab-alts" hidden>
+      <header class="hero">
+        <p class="brand">CD alternatives</p>
+        <h1>Same living-room job as the DP11</h1>
+        <p class="alt-intro">
+          Compact disc players that can feed your amp on coax or RCA — so the TV still
+          owns optical. Prices are street / official shop; ₪ approximates at ~3.3 ILS per USD
+          before shipping and VAT.
+        </p>
+        <p class="meta">Black finishes preferred · remote where noted · Nov 28, 2026</p>
+      </header>
+
+      <div class="alt-grid">
+        <article class="alt-card baseline">
+          <div class="shot">
+            <img src="dp11.jpg" alt="FiiO DP11 Black desktop CD player" width="1200" height="675" loading="eager" />
+          </div>
+          <div class="alt-body">
+            <p class="badge">Current pick · baseline</p>
+            <h3>FiiO DP11 Black</h3>
+            <p class="price">≈ ₪612–642 <small>≈ $185 · landed IL range</small></p>
+            <p>Top-load desktop · IR remote · coax + optical + RCA · no app · no volume</p>
+            <p class="fit">Keep this if you want the cleanest stack with Air Amp / D03 / DA2120 cable maps as drawn.</p>
+            <div class="buys">
+              <a class="buy" href="https://www.aliexpress.com/w/wholesale-fiio-dp11.html" target="_blank" rel="noopener noreferrer">Shop DP11</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="alt-card">
+          <div class="shot">
+            <img src="pl150.jpg" alt="SMSL PL150 black CD player" width="1000" height="1000" loading="lazy" />
+          </div>
+          <div class="alt-body">
+            <p class="badge">Nearest twin · recommended swap</p>
+            <h3>SMSL PL150</h3>
+            <p class="price">≈ ₪450 <small>$135 shop · ~$150 list</small></p>
+            <p>Slot-load · black · IR remote · coax + optical + RCA · headphone outs</p>
+            <p class="fit">Drop-in for Options A–D: same cable logic as DP11, slightly cheaper brick, color IPS face.</p>
+            <div class="buys">
+              <a class="buy" href="https://smsl.shop/products/pl150" target="_blank" rel="noopener noreferrer">SMSL shop</a>
+              <a class="buy secondary" href="https://www.soundimports.eu/en/smsl-pl150.html" target="_blank" rel="noopener noreferrer">SoundImports EU</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="alt-card">
+          <div class="shot">
+            <img src="pl100pro.jpg" alt="SMSL PL100 Pro black CD player" width="800" height="800" loading="lazy" />
+          </div>
+          <div class="alt-body">
+            <p class="badge">Smaller footprint</p>
+            <h3>SMSL PL100 Pro</h3>
+            <p class="price">≈ ₪440–525 <small>$134 sale · $159 list</small></p>
+            <p>Compact cube · black/silver · remote · coax + optical + RCA · XLR on Pro</p>
+            <p class="fit">Same digital outs as DP11 in a tighter box. Face is patterned grey on black chassis — still stack-friendly.</p>
+            <div class="buys">
+              <a class="buy" href="https://smsl.shop/products/pl100-pro" target="_blank" rel="noopener noreferrer">SMSL shop</a>
+              <a class="buy secondary" href="https://hifigo.com/products/smsl-pl100-pro" target="_blank" rel="noopener noreferrer">HiFiGo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="alt-card">
+          <div class="shot">
+            <img src="cd80ii.jpg" alt="Shanling CD80II black CD player front" width="1000" height="625" loading="lazy" />
+          </div>
+          <div class="alt-body">
+            <p class="badge">More furniture · higher spend</p>
+            <h3>Shanling CD80II</h3>
+            <p class="price">≈ ₪1,290 <small>$389 official · ~$399 street</small></p>
+            <p>Tray-load · black · remote + app · coax + RCA · USB + BT in · no optical out</p>
+            <p class="fit">Still works with your maps: CD on coax (or RCA). Optical stays free on the amp for TV. Wider, more intentional object.</p>
+            <div class="buys">
+              <a class="buy" href="https://store.shanling.com/CD80II-pd523836548.html" target="_blank" rel="noopener noreferrer">Shanling store</a>
+              <a class="buy secondary" href="https://www.musicdirect.com/disc-player/shanling-cd80ii-cd-player/" target="_blank" rel="noopener noreferrer">Music Direct</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="alt-card">
+          <div class="shot">
+            <img src="dm13.jpg" alt="FiiO DM13 black portable CD player" width="1000" height="1000" loading="lazy" />
+          </div>
+          <div class="alt-body">
+            <p class="badge">Same brand · portable typology</p>
+            <h3>FiiO DM13 Black</h3>
+            <p class="price">≈ ₪530 <small>~$160 Amazon / Best Buy</small></p>
+            <p>Battery portable · black · coax/optical via cable · BT versions · not a shelf twin</p>
+            <p class="fit">Keep for travel / desk headphones. Weak as the living-room stack partner next to Air Amp — different visual language.</p>
+            <div class="buys">
+              <a class="buy" href="https://www.fiio.com/dm13" target="_blank" rel="noopener noreferrer">FiiO</a>
+              <a class="buy secondary" href="https://hifigo.com/products/fiio-dm13" target="_blank" rel="noopener noreferrer">HiFiGo</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="shared" style="margin-top:1.5rem">
+        <h2>Swap rule</h2>
+        <p>
+          Any of these with <strong>coax or RCA out</strong> can replace the DP11 in Options A–D.
+          PL150 is the cleanest visual + cable swap. CD80II if you want a heavier presence.
+          Skip DM13 unless portability matters more than the shelf composition.
+        </p>
+        <p style="margin:0">Cayin Mini-CD MK2 is nice but silver/grey only — breaks the black brief, so it’s off this board.</p>
+      </aside>
+    </div>
+
     <p class="foot">
       Amp-only browser:
       <a href="../amp-alts/">Tube-free amp shortlist</a>
       · DP11 has IR only (no FiiO app) · volume always lives on the amp.
     </p>
   </div>
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.tabs [role="tab"]');
+      var panels = {
+        'tab-setups': document.getElementById('panel-setups'),
+        'tab-alts': document.getElementById('panel-alts')
+      };
+      var label = document.getElementById('nav-label');
+      function activate(id) {
+        tabs.forEach(function (t) {
+          var on = t.id === id;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        Object.keys(panels).forEach(function (key) {
+          panels[key].hidden = key !== id;
+        });
+        if (label) label.textContent = id === 'tab-alts' ? 'CD alternatives' : 'Full setups';
+        if (history.replaceState) {
+          history.replaceState(null, '', id === 'tab-alts' ? '#alts' : '#setups');
+        }
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () { activate(t.id); });
+      });
+      if (location.hash === '#alts') activate('tab-alts');
+    })();
+  </script>
 </body>
 </html>
