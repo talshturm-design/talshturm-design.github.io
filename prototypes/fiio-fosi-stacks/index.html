@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Living-room setups · DP11 + amp · CD alternatives</title>
+  <title>Living-room setups · DP11 · CD · One remote</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -421,6 +421,75 @@
       color: var(--ink-soft);
     }
     .alt-body .buys { margin-top: auto; padding-top: 0.75rem; }
+
+    .sol-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+    @media (min-width: 720px) {
+      .sol-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .sol {
+      padding: 1rem 1.1rem;
+      border-radius: calc(var(--radius) + 2px);
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--panel) 92%, white);
+    }
+    .sol h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.35rem;
+    }
+    .sol .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+    .sol p { margin: 0; color: var(--ink-soft); font-size: 0.9rem; }
+    .sol ol {
+      margin: 0.55rem 0 0;
+      padding-left: 1.15rem;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+    }
+    .sol li { margin: 0.25rem 0; }
+    .activity {
+      margin: 1rem 0 1.5rem;
+      padding: 1rem 1.1rem;
+      border-radius: calc(var(--radius) + 2px);
+      border: 1px solid color-mix(in srgb, var(--cable) 22%, var(--line));
+      background: color-mix(in srgb, var(--cable) 6%, white);
+    }
+    .activity h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 1.02rem;
+      margin: 0 0 0.45rem;
+    }
+    .activity p { margin: 0 0 0.55rem; color: var(--ink-soft); font-size: 0.9rem; }
+    .activity table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .activity th, .activity td {
+      text-align: left;
+      padding: 0.45rem 0.35rem;
+      border-bottom: 1px solid color-mix(in srgb, var(--cable) 18%, var(--line));
+      vertical-align: top;
+    }
+    .activity th {
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
   </style>
 </head>
 <body>
@@ -434,6 +503,7 @@
     <div class="tabs" role="tablist" aria-label="Board views">
       <button type="button" role="tab" id="tab-setups" aria-controls="panel-setups" aria-selected="true">Full setups</button>
       <button type="button" role="tab" id="tab-alts" aria-controls="panel-alts" aria-selected="false">CD alternatives</button>
+      <button type="button" role="tab" id="tab-remotes" aria-controls="panel-remotes" aria-selected="false">One remote</button>
     </div>
 
     <div class="panel" id="panel-setups" role="tabpanel" aria-labelledby="tab-setups">
@@ -981,6 +1051,200 @@
       </aside>
     </div>
 
+
+    <div class="panel" id="panel-remotes" role="tabpanel" aria-labelledby="tab-remotes" hidden>
+      <header class="hero">
+        <p class="brand">One remote</p>
+        <h1>TV + Air Amp from a single clicker</h1>
+        <p class="alt-intro">
+          Optical won’t pass volume from the TV remote. A programmable remote learns both
+          IR codes and maps one sofa layout: channels on the TV, loudness on the Air Amp.
+        </p>
+        <p class="meta">Open-source builds · buyable remotes · activity map · Nov 29, 2026</p>
+      </header>
+
+      <div class="activity">
+        <h3>Target activity · Watch TV</h3>
+        <p>One button starts the living-room path. Volume always rides the amp — never the fixed optical feed.</p>
+        <table>
+          <thead>
+            <tr><th>Button</th><th>Talks to</th><th>Does</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Watch TV</td><td>TV + Air Amp</td><td>TV on · Air Amp on · input → OPT · TV speakers off / external audio</td></tr>
+            <tr><td>Vol + / − · Mute</td><td>Air Amp IR</td><td>Living-room loudness</td></tr>
+            <tr><td>Channels · Home · Apps</td><td>TV IR</td><td>Navigate the picture source</td></tr>
+            <tr><td>Listen CD</td><td>Air Amp (+ DP11 optional)</td><td>Input → COAX · disc transport on DP11 IR if learned</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="shared" style="box-shadow:none;border:0;background:transparent;padding:0;margin:0 0 0.75rem;font-family:Syne,sans-serif;font-size:1.2rem">Solutions breakdown</h2>
+      <div class="sol-grid">
+        <article class="sol">
+          <p class="tag">Best sofa UX · buy</p>
+          <h3>Hub remote · SofaBaton X1</h3>
+          <p>Activities + hub that blasts IR around the room. Closest Harmony-style experience without DIY.</p>
+          <ol>
+            <li>Add TV + Air Amp from library / learn IR</li>
+            <li>Build Watch TV activity (power + OPT)</li>
+            <li>Bind Vol keys to Air Amp only</li>
+          </ol>
+        </article>
+        <article class="sol">
+          <p class="tag">Simpler buy · no hub</p>
+          <h3>Handheld · SofaBaton U3</h3>
+          <p>IR (+ BT/RF on U3) in one wand. Less “system,” still one remotes drawer cleared.</p>
+          <ol>
+            <li>Learn Air Amp Vol / input / power</li>
+            <li>Learn TV power / channels / home</li>
+            <li>Macro for Watch TV if the app allows</li>
+          </ol>
+        </article>
+        <article class="sol">
+          <p class="tag">Open source · product-like</p>
+          <h3>OMOTE · build it</h3>
+          <p>GPL touchscreen remote: IR + Wi‑Fi + BT. Fully yours to customize — PCB + 3D case + firmware.</p>
+          <ol>
+            <li>Order / print hardware from the community files</li>
+            <li>Flash firmware · capture TV + Air Amp codes</li>
+            <li>Lay out activities on the touch UI</li>
+          </ol>
+        </article>
+        <article class="sol">
+          <p class="tag">Open source · minimal</p>
+          <h3>IRis · learn &amp; send</h3>
+          <p>ESP32 + OLED pocket remote. Learns any IR button, Flipper-IRDB friendly. Maker project, not a store SKU.</p>
+          <ol>
+            <li>Build from BOM + printed case</li>
+            <li>Learn Vol / power / input from Air Amp RC</li>
+            <li>Learn key TV keys · keep layout short</li>
+          </ol>
+        </article>
+        <article class="sol">
+          <p class="tag">Open API · premium</p>
+          <h3>Unfolded Circle Remote Two / 3</h3>
+          <p>Polished dock + IR extender, Home Assistant friendly. Not fully OSS; Remote 3 preorders currently paused.</p>
+          <ol>
+            <li>Dock sees the room · learn IR for amp + TV</li>
+            <li>Wire Watch TV entity / activity</li>
+            <li>Optional: fold into Home Assistant later</li>
+          </ol>
+        </article>
+        <article class="sol">
+          <p class="tag">Phone / tablet path</p>
+          <h3>Home Assistant + ESPHome IR</h3>
+          <p>Wall tablet or phone dashboard instead of a physical clicker. Most programmable; different sofa gesture.</p>
+          <ol>
+            <li>Place an ESPHome IR blaster with line-of-sight</li>
+            <li>Learn codes · expose buttons / scripts</li>
+            <li>One “Watch TV” script for guests on a tablet</li>
+          </ol>
+        </article>
+      </div>
+
+      <h2 class="shared" style="box-shadow:none;border:0;background:transparent;padding:0;margin:1.5rem 0 0.85rem;font-family:Syne,sans-serif;font-size:1.2rem">Products</h2>
+      <div class="alt-grid">
+        <article class="alt-card baseline">
+          <div class="shot">
+            <img src="remote-sofabaton-x1.jpg" alt="SofaBaton X1 remote and hub" width="1024" height="1024" loading="lazy" />
+          </div>
+          <div class="alt-body">
+            <p class="badge">Recommended buy · activities</p>
+            <h3>SofaBaton X1</h3>
+            <p class="price">≈ ₪370–630 <small>$112 sale · $190 list · hub + remote</small></p>
+            <p>Color screen · one-touch activities · IR hub covers shelf angles · app setup</p>
+            <p class="fit">Best match if you want Harmony energy without soldering. Map Vol to Air Amp, picture keys to TV.</p>
+            <div class="buys">
+              <a class="buy" href="https://www.sofabaton.com/product/x1/" target="_blank" rel="noopener noreferrer">SofaBaton X1</a>
+              <a class="buy secondary" href="https://www.amazon.com/s?k=SofaBaton+X1" target="_blank" rel="noopener noreferrer">Amazon search</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="alt-card">
+          <div class="shot">
+            <img src="remote-sofabaton-u3.jpg" alt="SofaBaton U3 universal remote front and back" width="1024" height="1024" loading="lazy" />
+          </div>
+          <div class="alt-body">
+            <p class="badge">Lighter buy · no hub</p>
+            <h3>SofaBaton U3</h3>
+            <p class="price">≈ ₪330 <small>~$100 street · U2 discontinued</small></p>
+            <p>IR + multi-BT · macros · rechargeable · point-and-shoot at the stack</p>
+            <p class="fit">Works if Air Amp + TV can see the wand. Less forgiving than a hub when gear is in a cabinet.</p>
+            <div class="buys">
+              <a class="buy" href="https://www.sofabaton.com/product/u3/" target="_blank" rel="noopener noreferrer">SofaBaton U3</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="alt-card">
+          <div class="shot">
+            <img src="remote-omote.jpg" alt="OMOTE open universal remote with touchscreen" width="600" height="600" loading="lazy" />
+          </div>
+          <div class="alt-body">
+            <p class="badge">Open source · GPL</p>
+            <h3>OMOTE</h3>
+            <p class="price">≈ ₪200–350 DIY <small>Parts + print · not a retail SKU</small></p>
+            <p>2.8″ touch · physical Vol rocker · IR / Wi‑Fi / BT · months on a charge</p>
+            <p class="fit">If open hardware matters and you’re fine flashing PlatformIO. Highest “product” feel among OSS remotes.</p>
+            <div class="buys">
+              <a class="buy" href="https://github.com/OMOTE-Community/OMOTE-Firmware" target="_blank" rel="noopener noreferrer">Firmware</a>
+              <a class="buy secondary" href="https://github.com/OMOTE-Community/OMOTE-Hardware" target="_blank" rel="noopener noreferrer">Hardware</a>
+              <a class="buy secondary" href="https://hackaday.io/project/191752-omote-open-universal-remote" target="_blank" rel="noopener noreferrer">Hackaday</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="alt-card">
+          <div class="shot">
+            <img src="remote-iris.jpg" alt="IRis open-source ESP32 IR learning remote" width="1024" height="576" loading="lazy" />
+          </div>
+          <div class="alt-body">
+            <p class="badge">Open source · maker</p>
+            <h3>IRis</h3>
+            <p class="price">≈ ₪100–180 DIY <small>ESP32 · OLED · 18650 · printed case</small></p>
+            <p>Learn any IR key · Flipper-IRDB on microSD · five-button nav</p>
+            <p class="fit">Lean toolkit for TV + Air Amp only. Less “guest-ready” than X1 / OMOTE, very hackable.</p>
+            <div class="buys">
+              <a class="buy" href="https://github.com/nruizneiman/IRis" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="buy secondary" href="https://makerworld.com/en/models/3592563-iris-universal-ir-remote-case-esp32-oled" target="_blank" rel="noopener noreferrer">Case · MakerWorld</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="alt-card">
+          <div class="shot">
+            <img src="remote-uc.jpg" alt="Unfolded Circle Remote Two programmable remote" width="1200" height="900" loading="lazy" />
+          </div>
+          <div class="alt-body">
+            <p class="badge">Premium · open API</p>
+            <h3>Unfolded Circle Remote Two / 3</h3>
+            <p class="price">≈ ₪1,300+ <small>Remote Two was ~€339–369 · Remote 3 paused</small></p>
+            <p>Dock + IR extender · web configurator · Home Assistant integration</p>
+            <p class="fit">Beautiful object, strong ecosystem. Check store availability — Remote 3 preorders on hold as of now.</p>
+            <div class="buys">
+              <a class="buy" href="https://store.unfoldedcircle.com/" target="_blank" rel="noopener noreferrer">Unfolded Circle store</a>
+              <a class="buy secondary" href="https://unfoldedcircle.com/" target="_blank" rel="noopener noreferrer">unfoldedcircle.com</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="shared" style="margin-top:1.5rem">
+        <h2>Pick for this living room</h2>
+        <p>
+          Want it working this week with guests: <strong>SofaBaton X1</strong>.
+          Want open source you can hold: <strong>OMOTE</strong>.
+          Want phone/tablet only: Home Assistant + ESPHome IR blaster.
+        </p>
+        <p style="margin:0">
+          Whatever you choose, the design rule stays: <strong>Vol = Air Amp</strong>,
+          <strong>picture = TV</strong>, optical stays the audio pipe — never the volume pipe.
+        </p>
+      </aside>
+    </div>
+
     <p class="foot">
       Amp-only browser:
       <a href="../amp-alts/">Tube-free amp shortlist</a>
@@ -992,7 +1256,18 @@
       var tabs = document.querySelectorAll('.tabs [role="tab"]');
       var panels = {
         'tab-setups': document.getElementById('panel-setups'),
-        'tab-alts': document.getElementById('panel-alts')
+        'tab-alts': document.getElementById('panel-alts'),
+        'tab-remotes': document.getElementById('panel-remotes')
+      };
+      var labels = {
+        'tab-setups': 'Full setups',
+        'tab-alts': 'CD alternatives',
+        'tab-remotes': 'One remote'
+      };
+      var hashes = {
+        'tab-setups': '#setups',
+        'tab-alts': '#alts',
+        'tab-remotes': '#remotes'
       };
       var label = document.getElementById('nav-label');
       function activate(id) {
@@ -1001,17 +1276,18 @@
           t.setAttribute('aria-selected', on ? 'true' : 'false');
         });
         Object.keys(panels).forEach(function (key) {
-          panels[key].hidden = key !== id;
+          if (panels[key]) panels[key].hidden = key !== id;
         });
-        if (label) label.textContent = id === 'tab-alts' ? 'CD alternatives' : 'Full setups';
+        if (label) label.textContent = labels[id] || 'Full setups';
         if (history.replaceState) {
-          history.replaceState(null, '', id === 'tab-alts' ? '#alts' : '#setups');
+          history.replaceState(null, '', hashes[id] || '#setups');
         }
       }
       tabs.forEach(function (t) {
         t.addEventListener('click', function () { activate(t.id); });
       });
       if (location.hash === '#alts') activate('tab-alts');
+      else if (location.hash === '#remotes') activate('tab-remotes');
     })();
   </script>
 </body>
