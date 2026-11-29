@@ -484,6 +484,55 @@
       border-bottom: 1px solid color-mix(in srgb, var(--cable) 18%, var(--line));
       vertical-align: top;
     }
+
+    .ship {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin: 0.15rem 0 0.35rem;
+    }
+    .ship span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      background: color-mix(in srgb, white 70%, var(--mist));
+    }
+    .ship span.ok {
+      color: var(--ok);
+      border-color: color-mix(in srgb, var(--ok) 35%, var(--line));
+      background: color-mix(in srgb, var(--ok) 10%, white);
+    }
+    .ship span.warn {
+      color: #8a5a12;
+      border-color: color-mix(in srgb, #c48a2a 40%, var(--line));
+      background: color-mix(in srgb, #c48a2a 12%, white);
+    }
+    .ship span.no {
+      color: #8b2e2e;
+      border-color: color-mix(in srgb, #8b2e2e 30%, var(--line));
+      background: color-mix(in srgb, #8b2e2e 8%, white);
+    }
+    .il-callout {
+      margin: 0 0 1.35rem;
+      padding: 1rem 1.15rem;
+      border-radius: calc(var(--radius) + 4px);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+      background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--accent) 6%, white));
+      box-shadow: var(--shadow);
+    }
+    .il-callout h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 1.08rem;
+      margin: 0 0 0.4rem;
+      letter-spacing: -0.02em;
+    }
+    .il-callout p { margin: 0 0 0.55rem; color: var(--ink-soft); font-size: 0.92rem; }
+    .il-callout p:last-child { margin-bottom: 0; }
     .activity th {
       font-size: 0.72rem;
       letter-spacing: 0.04em;
@@ -1052,16 +1101,35 @@
     </div>
 
 
-    <div class="panel" id="panel-remotes" role="tabpanel" aria-labelledby="tab-remotes" hidden>
+        <div class="panel" id="panel-remotes" role="tabpanel" aria-labelledby="tab-remotes" hidden>
       <header class="hero">
         <p class="brand">One remote</p>
         <h1>TV + Air Amp from a single clicker</h1>
         <p class="alt-intro">
           Optical won’t pass volume from the TV remote. A programmable remote learns both
           IR codes and maps one sofa layout: channels on the TV, loudness on the Air Amp.
+          Israel shipping and landed costs noted per option.
         </p>
-        <p class="meta">Open-source builds · buyable remotes · activity map · Nov 29, 2026</p>
+        <p class="meta">Checked Nov 29, 2026 · VAT 18% above ~$75 import · FX ≈ 3.3</p>
       </header>
+
+      <div class="il-callout">
+        <h3>SofaBaton X1 · Israel reality</h3>
+        <p>
+          X1 is still the best <em>experience</em> match (activities + IR hub). Official SofaBaton
+          lists US / CA / UK / most EU / AU / CN / SG — <strong>Israel is not named</strong>, and Amazon.com
+          usually shows no direct IL ship for this SKU.
+        </p>
+        <p>
+          <strong>If you want X1 anyway:</strong> buy to a US forwarder (MyUS / Shipito), then ship to IL.
+          Expect forwarder ≈ <strong>$32–55</strong> for a ~1–2 lb box + <strong>18% VAT</strong> on the whole parcel
+          (product + shipping) when over $75. Rough landed: <strong>₪550–900</strong> depending on sale price.
+        </p>
+        <p>
+          <strong>If you want it in Israel this week:</strong> SwitchBot Universal Remote + Hub 2 —
+          same job (one wand · IR hub · scenes), sold locally at SmartShop / KSP / inHub.
+        </p>
+      </div>
 
       <div class="activity">
         <h3>Target activity · Watch TV</h3>
@@ -1082,96 +1150,148 @@
       <h2 class="shared" style="box-shadow:none;border:0;background:transparent;padding:0;margin:0 0 0.75rem;font-family:Syne,sans-serif;font-size:1.2rem">Solutions breakdown</h2>
       <div class="sol-grid">
         <article class="sol">
-          <p class="tag">Best sofa UX · buy</p>
-          <h3>Hub remote · SofaBaton X1</h3>
-          <p>Activities + hub that blasts IR around the room. Closest Harmony-style experience without DIY.</p>
+          <p class="tag">Preferred UX · forwarder</p>
+          <h3>SofaBaton X1</h3>
+          <p>Activities + 360° hub. Closest Harmony feel. Not a clean direct-to-IL checkout — use a US address forwarder.</p>
           <ol>
-            <li>Add TV + Air Amp from library / learn IR</li>
-            <li>Build Watch TV activity (power + OPT)</li>
-            <li>Bind Vol keys to Air Amp only</li>
+            <li>Order X1 to MyUS / Shipito US warehouse</li>
+            <li>Forward to IL · budget $32–55 ship + 18% VAT</li>
+            <li>Map Watch TV · Vol → Air Amp · picture → TV</li>
           </ol>
         </article>
         <article class="sol">
-          <p class="tag">Simpler buy · no hub</p>
-          <h3>Handheld · SofaBaton U3</h3>
-          <p>IR (+ BT/RF on U3) in one wand. Less “system,” still one remotes drawer cleared.</p>
+          <p class="tag">Best IL buy · X1 match</p>
+          <h3>SwitchBot Remote + Hub 2</h3>
+          <p>Local stock. Physical remote + IR hub + app scenes. Slightly more smart-home DNA than SofaBaton, same sofa outcome.</p>
           <ol>
-            <li>Learn Air Amp Vol / input / power</li>
-            <li>Learn TV power / channels / home</li>
-            <li>Macro for Watch TV if the app allows</li>
+            <li>Buy remote + Hub 2 in IL (pair is required for Matter / full scenes)</li>
+            <li>Learn TV + Air Amp IR (or library)</li>
+            <li>Scene: TV on · amp OPT · Vol on amp codes</li>
+          </ol>
+        </article>
+        <article class="sol">
+          <p class="tag">Simpler · still import</p>
+          <h3>SofaBaton U3</h3>
+          <p>No hub — point at the stack. Same SofaBaton shipping map as X1; expect forwarder or confirm checkout.</p>
+          <ol>
+            <li>Confirm checkout country or use forwarder</li>
+            <li>Learn Vol / input / power on Air Amp</li>
+            <li>Learn TV keys · optional Watch TV macro</li>
           </ol>
         </article>
         <article class="sol">
           <p class="tag">Open source · product-like</p>
-          <h3>OMOTE · build it</h3>
-          <p>GPL touchscreen remote: IR + Wi‑Fi + BT. Fully yours to customize — PCB + 3D case + firmware.</p>
+          <h3>OMOTE</h3>
+          <p>GPL touchscreen remote. Parts via AliExpress → IL; print the case locally.</p>
           <ol>
-            <li>Order / print hardware from the community files</li>
-            <li>Flash firmware · capture TV + Air Amp codes</li>
-            <li>Lay out activities on the touch UI</li>
+            <li>Order PCB / screen / IR bits (AE ship often ₪30–80)</li>
+            <li>Flash firmware · capture TV + Air Amp</li>
+            <li>Build Watch TV layout on the touch UI</li>
           </ol>
         </article>
         <article class="sol">
           <p class="tag">Open source · minimal</p>
-          <h3>IRis · learn &amp; send</h3>
-          <p>ESP32 + OLED pocket remote. Learns any IR button, Flipper-IRDB friendly. Maker project, not a store SKU.</p>
+          <h3>IRis</h3>
+          <p>ESP32 learn-and-send. Cheapest OSS path; parts ship to IL easily.</p>
           <ol>
-            <li>Build from BOM + printed case</li>
-            <li>Learn Vol / power / input from Air Amp RC</li>
-            <li>Learn key TV keys · keep layout short</li>
+            <li>BOM from AliExpress / local electronics</li>
+            <li>Learn Air Amp Vol + TV essentials</li>
+            <li>Keep the button map short for guests</li>
           </ol>
         </article>
         <article class="sol">
-          <p class="tag">Open API · premium</p>
-          <h3>Unfolded Circle Remote Two / 3</h3>
-          <p>Polished dock + IR extender, Home Assistant friendly. Not fully OSS; Remote 3 preorders currently paused.</p>
-          <ol>
-            <li>Dock sees the room · learn IR for amp + TV</li>
-            <li>Wire Watch TV entity / activity</li>
-            <li>Optional: fold into Home Assistant later</li>
-          </ol>
-        </article>
-        <article class="sol">
-          <p class="tag">Phone / tablet path</p>
+          <p class="tag">Phone / tablet</p>
           <h3>Home Assistant + ESPHome IR</h3>
-          <p>Wall tablet or phone dashboard instead of a physical clicker. Most programmable; different sofa gesture.</p>
+          <p>No special remote import — ESP IR blaster parts are easy to get in IL / AE.</p>
           <ol>
-            <li>Place an ESPHome IR blaster with line-of-sight</li>
-            <li>Learn codes · expose buttons / scripts</li>
-            <li>One “Watch TV” script for guests on a tablet</li>
+            <li>Place blaster with line-of-sight to stack</li>
+            <li>Scripts for Watch TV / Listen CD</li>
+            <li>Wall tablet for guests if you skip a clicker</li>
           </ol>
         </article>
       </div>
 
-      <h2 class="shared" style="box-shadow:none;border:0;background:transparent;padding:0;margin:1.5rem 0 0.85rem;font-family:Syne,sans-serif;font-size:1.2rem">Products</h2>
+      <h2 class="shared" style="box-shadow:none;border:0;background:transparent;padding:0;margin:1.5rem 0 0.85rem;font-family:Syne,sans-serif;font-size:1.2rem">Products · Israel shipping</h2>
       <div class="alt-grid">
         <article class="alt-card baseline">
           <div class="shot">
             <img src="remote-sofabaton-x1.jpg" alt="SofaBaton X1 remote and hub" width="1024" height="1024" loading="lazy" />
           </div>
           <div class="alt-body">
-            <p class="badge">Recommended buy · activities</p>
+            <p class="badge">Preferred experience · not direct IL</p>
             <h3>SofaBaton X1</h3>
-            <p class="price">≈ ₪370–630 <small>$112 sale · $190 list · hub + remote</small></p>
-            <p>Color screen · one-touch activities · IR hub covers shelf angles · app setup</p>
-            <p class="fit">Best match if you want Harmony energy without soldering. Map Vol to Air Amp, picture keys to TV.</p>
+            <div class="ship">
+              <span class="warn">IL · via US forwarder</span>
+              <span>Ship ≈ $32–55</span>
+              <span>+ 18% VAT</span>
+            </div>
+            <p class="price">Landed ≈ ₪550–900 <small>$112–190 product · hub + remote · sale swings hard</small></p>
+            <p>Color screen · one-touch activities · IR hub · app setup — the living-room pattern you liked.</p>
+            <p class="fit">Official destinations omit Israel; Amazon.com usually won’t ship this SKU to IL. Forwarder is the realistic path.</p>
             <div class="buys">
               <a class="buy" href="https://www.sofabaton.com/product/x1/" target="_blank" rel="noopener noreferrer">SofaBaton X1</a>
-              <a class="buy secondary" href="https://www.amazon.com/s?k=SofaBaton+X1" target="_blank" rel="noopener noreferrer">Amazon search</a>
+              <a class="buy secondary" href="https://www.myus.com/where-we-ship/israel/" target="_blank" rel="noopener noreferrer">MyUS → Israel rates</a>
+              <a class="buy secondary" href="https://www.shipito.com/en/buy-from-US-ship-to-Israel" target="_blank" rel="noopener noreferrer">Shipito</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="alt-card baseline">
+          <div class="shot">
+            <img src="remote-switchbot.jpg" alt="SwitchBot Universal Remote with app" width="1600" height="1600" loading="lazy" />
+          </div>
+          <div class="alt-body">
+            <p class="badge">Best IL alternative to X1</p>
+            <h3>SwitchBot Universal Remote + Hub 2</h3>
+            <div class="ship">
+              <span class="ok">Ships in Israel</span>
+              <span>Local ₪0–49</span>
+            </div>
+            <p class="price">≈ ₪485–540 set <small>Remote ₪224–249 · Hub 2 ₪260–289 · KSP / SmartShop / inHub</small></p>
+            <p>One wand + IR hub + app / Matter scenes. Closest <em>available</em> match to X1’s hub-and-activities idea.</p>
+            <p class="fit">Buy both pieces. Hub carries IR into the room; remote is the sofa object. Map Vol to Air Amp IR, picture to TV.</p>
+            <div class="buys">
+              <a class="buy" href="https://smartshop.co.il/products/switchbot-universal-remote" target="_blank" rel="noopener noreferrer">Remote · SmartShop</a>
+              <a class="buy secondary" href="https://ksp.co.il/mob/item/347290" target="_blank" rel="noopener noreferrer">Hub 2 · KSP ≈ ₪265</a>
+              <a class="buy secondary" href="https://inhub.co.il/product/switchbot-universal-remote" target="_blank" rel="noopener noreferrer">inHub</a>
             </div>
           </div>
         </article>
 
         <article class="alt-card">
           <div class="shot">
-            <img src="remote-sofabaton-u3.jpg" alt="SofaBaton U3 universal remote front and back" width="1024" height="1024" loading="lazy" />
+            <img src="remote-sofabaton-x2.jpg" alt="SofaBaton X2 touchscreen remote with hub and dock" width="1024" height="1024" loading="lazy" />
           </div>
           <div class="alt-body">
-            <p class="badge">Lighter buy · no hub</p>
+            <p class="badge">X1 successor · US-only for now</p>
+            <h3>SofaBaton X2</h3>
+            <div class="ship">
+              <span class="no">IL · not yet</span>
+              <span>Store: US only</span>
+            </div>
+            <p class="price">≈ ₪950–1,160 product <small>$280–350 · touchscreen + dock + hub</small></p>
+            <p>Nicer X1: touch activities, HA / MQTT, stronger hub story — but official page says US only.</p>
+            <p class="fit">Skip for Israel until region unlocks. X1-via-forwarder or SwitchBot are the practical paths today.</p>
+            <div class="buys">
+              <a class="buy secondary" href="https://www.sofabaton.com/product/x2/" target="_blank" rel="noopener noreferrer">X2 product page</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="alt-card">
+          <div class="shot">
+            <img src="remote-sofabaton-u3.jpg" alt="SofaBaton U3 universal remote" width="1024" height="1024" loading="lazy" />
+          </div>
+          <div class="alt-body">
+            <p class="badge">No hub · import likely</p>
             <h3>SofaBaton U3</h3>
-            <p class="price">≈ ₪330 <small>~$100 street · U2 discontinued</small></p>
-            <p>IR + multi-BT · macros · rechargeable · point-and-shoot at the stack</p>
-            <p class="fit">Works if Air Amp + TV can see the wand. Less forgiving than a hub when gear is in a cabinet.</p>
+            <div class="ship">
+              <span class="warn">IL · check / forwarder</span>
+              <span>Ship if OK ≈ $25–45</span>
+            </div>
+            <p class="price">≈ ₪330 + ship/VAT <small>~$100 street</small></p>
+            <p>IR + multi-BT · macros · rechargeable. Needs line-of-sight; no room hub.</p>
+            <p class="fit">Only if the stack is visible from the sofa. Same SofaBaton destination rules as X1.</p>
             <div class="buys">
               <a class="buy" href="https://www.sofabaton.com/product/u3/" target="_blank" rel="noopener noreferrer">SofaBaton U3</a>
             </div>
@@ -1180,67 +1300,75 @@
 
         <article class="alt-card">
           <div class="shot">
-            <img src="remote-omote.jpg" alt="OMOTE open universal remote with touchscreen" width="600" height="600" loading="lazy" />
+            <img src="remote-omote.jpg" alt="OMOTE open universal remote" width="600" height="600" loading="lazy" />
           </div>
           <div class="alt-body">
             <p class="badge">Open source · GPL</p>
             <h3>OMOTE</h3>
-            <p class="price">≈ ₪200–350 DIY <small>Parts + print · not a retail SKU</small></p>
-            <p>2.8″ touch · physical Vol rocker · IR / Wi‑Fi / BT · months on a charge</p>
-            <p class="fit">If open hardware matters and you’re fine flashing PlatformIO. Highest “product” feel among OSS remotes.</p>
+            <div class="ship">
+              <span class="ok">Parts → IL (AE)</span>
+              <span>Parts ship ≈ ₪30–80</span>
+            </div>
+            <p class="price">≈ ₪230–430 all-in DIY <small>Parts + print + AE shipping</small></p>
+            <p>2.8″ touch · Vol rocker · IR / Wi‑Fi · BT. Build, don’t retail-buy.</p>
+            <p class="fit">Good if you like making objects. Guest UX depends on how clean you design the screens.</p>
             <div class="buys">
               <a class="buy" href="https://github.com/OMOTE-Community/OMOTE-Firmware" target="_blank" rel="noopener noreferrer">Firmware</a>
               <a class="buy secondary" href="https://github.com/OMOTE-Community/OMOTE-Hardware" target="_blank" rel="noopener noreferrer">Hardware</a>
-              <a class="buy secondary" href="https://hackaday.io/project/191752-omote-open-universal-remote" target="_blank" rel="noopener noreferrer">Hackaday</a>
             </div>
           </div>
         </article>
 
         <article class="alt-card">
           <div class="shot">
-            <img src="remote-iris.jpg" alt="IRis open-source ESP32 IR learning remote" width="1024" height="576" loading="lazy" />
+            <img src="remote-iris.jpg" alt="IRis ESP32 IR remote" width="1024" height="576" loading="lazy" />
           </div>
           <div class="alt-body">
             <p class="badge">Open source · maker</p>
             <h3>IRis</h3>
-            <p class="price">≈ ₪100–180 DIY <small>ESP32 · OLED · 18650 · printed case</small></p>
-            <p>Learn any IR key · Flipper-IRDB on microSD · five-button nav</p>
-            <p class="fit">Lean toolkit for TV + Air Amp only. Less “guest-ready” than X1 / OMOTE, very hackable.</p>
+            <div class="ship">
+              <span class="ok">Parts → IL</span>
+              <span>Parts ship ≈ ₪20–60</span>
+            </div>
+            <p class="price">≈ ₪120–240 all-in DIY <small>ESP32 kit economics</small></p>
+            <p>Learn any IR key · Flipper-IRDB. Minimal guest polish.</p>
+            <p class="fit">Fine as a personal clicker; SwitchBot / X1 win for household sharing.</p>
             <div class="buys">
               <a class="buy" href="https://github.com/nruizneiman/IRis" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a class="buy secondary" href="https://makerworld.com/en/models/3592563-iris-universal-ir-remote-case-esp32-oled" target="_blank" rel="noopener noreferrer">Case · MakerWorld</a>
             </div>
           </div>
         </article>
 
         <article class="alt-card">
           <div class="shot">
-            <img src="remote-uc.jpg" alt="Unfolded Circle Remote Two programmable remote" width="1200" height="900" loading="lazy" />
+            <img src="remote-uc.jpg" alt="Unfolded Circle Remote Two" width="1200" height="900" loading="lazy" />
           </div>
           <div class="alt-body">
-            <p class="badge">Premium · open API</p>
+            <p class="badge">Premium · verify checkout</p>
             <h3>Unfolded Circle Remote Two / 3</h3>
-            <p class="price">≈ ₪1,300+ <small>Remote Two was ~€339–369 · Remote 3 paused</small></p>
-            <p>Dock + IR extender · web configurator · Home Assistant integration</p>
-            <p class="fit">Beautiful object, strong ecosystem. Check store availability — Remote 3 preorders on hold as of now.</p>
+            <div class="ship">
+              <span class="warn">IL · confirm at store</span>
+              <span>Ship shown at checkout</span>
+            </div>
+            <p class="price">≈ ₪1,300+ + ship/VAT <small>Remote Two was ~€339–369 · Remote 3 paused</small></p>
+            <p>Dock + IR extender · open API · Home Assistant. Inventory currently constrained.</p>
+            <p class="fit">Beautiful, expensive. Only if the object matters as much as the control map — and the store will ship.</p>
             <div class="buys">
               <a class="buy" href="https://store.unfoldedcircle.com/" target="_blank" rel="noopener noreferrer">Unfolded Circle store</a>
-              <a class="buy secondary" href="https://unfoldedcircle.com/" target="_blank" rel="noopener noreferrer">unfoldedcircle.com</a>
             </div>
           </div>
         </article>
       </div>
 
       <aside class="shared" style="margin-top:1.5rem">
-        <h2>Pick for this living room</h2>
+        <h2>Pick for Israel</h2>
         <p>
-          Want it working this week with guests: <strong>SofaBaton X1</strong>.
-          Want open source you can hold: <strong>OMOTE</strong>.
-          Want phone/tablet only: Home Assistant + ESPHome IR blaster.
+          <strong>Want X1’s activity + hub feel without waiting on import theater:</strong> SwitchBot Universal Remote + Hub 2 (local).
+          <strong>Want the exact SofaBaton X1 experience:</strong> US purchase + forwarder (~₪550–900 landed).
+          <strong>Want open hardware:</strong> OMOTE.
         </p>
         <p style="margin:0">
-          Whatever you choose, the design rule stays: <strong>Vol = Air Amp</strong>,
-          <strong>picture = TV</strong>, optical stays the audio pipe — never the volume pipe.
+          Design rule stays: <strong>Vol = Air Amp</strong> · <strong>picture = TV</strong> · optical is the audio pipe, not the volume pipe.
         </p>
       </aside>
     </div>
